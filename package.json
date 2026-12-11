@@ -4,7 +4,7 @@
   "description": "Tô màu, outline section/rung, chú thích địa chỉ, tìm nơi ghi/đọc bit và xem ladder cho file .cxt của CX-Programmer (Omron CP2E).",
   "version": "0.1.1",
   "publisher": "enc-local",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "engines": {
     "vscode": "^1.90.0"
