@@ -1,0 +1,511 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Omron CX-Programmer Text",
+  "scopeName": "source.cxt",
+  "fileTypes": [
+    "cxt"
+  ],
+  "patterns": [
+    {
+      "include": "#sl"
+    },
+    {
+      "include": "#comment-literal"
+    },
+    {
+      "include": "#data-literal"
+    },
+    {
+      "include": "#list"
+    },
+    {
+      "include": "#literal"
+    },
+    {
+      "include": "#structure"
+    }
+  ],
+  "repository": {
+    "sl": {
+      "begin": "^\\s*(SL)(:=)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.attribute-name.cxt"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.cxt"
+        }
+      },
+      "end": "(?<=\\])",
+      "patterns": [
+        {
+          "begin": "^(\\$\\?St\\$Bk\\?_#\\[(\\d+)\\])",
+          "beginCaptures": {
+            "1": {
+              "name": "comment.block.marker.cxt"
+            }
+          },
+          "end": "(\\$\\?St\\$Bk\\?_#\\[\\2\\])",
+          "endCaptures": {
+            "1": {
+              "name": "comment.block.marker.cxt"
+            }
+          },
+          "contentName": "meta.embedded.block.mnemonic.cxt",
+          "patterns": [
+            {
+              "include": "#mnemonic"
+            }
+          ]
+        }
+      ]
+    },
+    "comment-literal": {
+      "begin": "^\\s*(Com|Comment|Cmt)(:=)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.attribute-name.cxt"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.cxt"
+        }
+      },
+      "end": "(?<=\\])",
+      "patterns": [
+        {
+          "begin": "^(\\$\\?St\\$Bk\\?_#\\[(\\d+)\\])",
+          "beginCaptures": {
+            "1": {
+              "name": "comment.block.marker.cxt"
+            }
+          },
+          "end": "(\\$\\?St\\$Bk\\?_#\\[\\2\\])",
+          "endCaptures": {
+            "1": {
+              "name": "comment.block.marker.cxt"
+            }
+          },
+          "contentName": "comment.block.rung.cxt",
+          "patterns": []
+        }
+      ]
+    },
+    "data-literal": {
+      "begin": "^\\s*(Data)(:=)\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "entity.other.attribute-name.cxt"
+        },
+        "2": {
+          "name": "punctuation.separator.key-value.cxt"
+        }
+      },
+      "end": "(?<=\\])",
+      "patterns": [
+        {
+          "begin": "^(\\$\\?St\\$Bk\\?_#\\[(\\d+)\\])",
+          "beginCaptures": {
+            "1": {
+              "name": "comment.block.marker.cxt"
+            }
+          },
+          "end": "(\\$\\?St\\$Bk\\?_#\\[\\2\\])",
+          "endCaptures": {
+            "1": {
+              "name": "comment.block.marker.cxt"
+            }
+          },
+          "contentName": "comment.block.hexdata.cxt",
+          "patterns": []
+        }
+      ]
+    },
+    "literal": {
+      "begin": "(\\$\\?St\\$Bk\\?_#\\[(\\d+)\\])",
+      "beginCaptures": {
+        "1": {
+          "name": "comment.block.marker.cxt"
+        }
+      },
+      "end": "(\\$\\?St\\$Bk\\?_#\\[\\2\\])",
+      "endCaptures": {
+        "1": {
+          "name": "comment.block.marker.cxt"
+        }
+      },
+      "contentName": "string.unquoted.literal.cxt"
+    },
+    "list": {
+      "begin": "^\\s*(BEGIN_LIST_\\$#\\[\\d+\\])\\s*$",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.other.list.cxt"
+        }
+      },
+      "end": "^\\s*(END_LIST_\\$#\\[\\d+\\];)",
+      "endCaptures": {
+        "1": {
+          "name": "keyword.other.list.cxt"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#literal"
+        },
+        {
+          "match": "^\\s*([^,;\"]*),([^,;\"]*),([A-Za-z_]*)((?:,[^,\";]*)*?),(\"[^\"]*\"|[^,\";]*);\\s*$",
+          "captures": {
+            "1": {
+              "name": "variable.other.symbol.cxt"
+            },
+            "2": {
+              "patterns": [
+                {
+                  "match": ".+",
+                  "name": "string.other.address.cxt"
+                }
+              ]
+            },
+            "3": {
+              "name": "support.type.cxt"
+            },
+            "4": {
+              "name": "comment.line.fields.cxt"
+            },
+            "5": {
+              "name": "comment.line.symbol.cxt"
+            }
+          }
+        }
+      ]
+    },
+    "structure": {
+      "patterns": [
+        {
+          "match": "^\\s*(SecName)(:=)(\".*\")(;)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            },
+            "3": {
+              "name": "entity.name.section.cxt markup.heading.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(Com)(:=)(\".*\")(;)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            },
+            "3": {
+              "name": "comment.line.rung.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(Name|Comment)(:=)(\".*\")(;)",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            },
+            "3": {
+              "name": "entity.name.type.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(R\\[\\d+\\])(:=)\\s*$",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.rung.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(Sec\\[\\d+\\])(:=)\\s*$",
+          "captures": {
+            "1": {
+              "name": "entity.name.section.cxt markup.heading.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([A-Za-z_]\\w*(?:\\[\\d+\\])?)(:=)\\s*$",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.block.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(BEGIN|END;)\\s*$",
+          "captures": {
+            "1": {
+              "name": "keyword.other.block.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(\\[\\d+\\])(:=)(.*)(;)\\s*$",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            },
+            "3": {
+              "name": "string.quoted.element.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([A-Za-z_]\\w*(?:\\[\\d+\\])?)(:=)(.*)(;)\\s*$",
+          "captures": {
+            "1": {
+              "name": "entity.other.attribute-name.cxt"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.cxt"
+            },
+            "3": {
+              "patterns": [
+                {
+                  "include": "#value"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "mnemonic": {
+      "patterns": [
+        {
+          "match": "^\\s*'.*$",
+          "name": "comment.line.quote.cxt"
+        },
+        {
+          "match": "^\\s*([@%!]*)((?:LD|AND|OR)(?:=|<>|<=|>=|<|>)(?:L|S|SL|D|DL)?)(\\(\\d+\\))?(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "keyword.control.compare.cxt"
+            },
+            "3": {
+              "name": "comment.fncode.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([@%!]*)(LD|LDNOT|AND|ANDNOT|OR|ORNOT)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "keyword.control.contact.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(ANDLD|ORLD)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.block.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([@%!]*)(OUT|OUTNOT|SET|RSET|KEEP|DIFU|DIFD)(\\(\\d+\\))?(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "entity.name.function.output.cxt"
+            },
+            "3": {
+              "name": "comment.fncode.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([@%!]*)(TIM|TIMX|TIMH|TIMHX|TMHH|TMHHX|TTIM|TTIMX|TIML|TIMLX|TIMU|TIMUX|TMUH|TMUHX|CNT|CNTX|CNTR|CNTRX)(\\(\\d+\\))?\\s+(\\d+)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "storage.type.timer.cxt"
+            },
+            "3": {
+              "name": "comment.fncode.cxt"
+            },
+            "4": {
+              "name": "entity.name.tag.timer.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([@%!]*)(TIM|TIMX|TIMH|TIMHX|TMHH|TMHHX|TTIM|TTIMX|TIML|TIMLX|TIMU|TIMUX|TMUH|TMUHX|CNT|CNTX|CNTR|CNTRX)(\\(\\d+\\))?(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "storage.type.timer.cxt"
+            },
+            "3": {
+              "name": "comment.fncode.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([@%!]*)(END|IL|ILC|MILH|MILR|MILC|JMP|JME|CJP|CJPN|SBS|SBN|RET|FOR|NEXT|BREAK|FAL|FALS)(\\(\\d+\\))?(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "keyword.control.flow.cxt"
+            },
+            "3": {
+              "name": "comment.fncode.cxt"
+            }
+          }
+        },
+        {
+          "match": "^\\s*([@%!]*)([^\\s(]+)(\\(\\d+\\))?(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.prefix.cxt"
+            },
+            "2": {
+              "name": "support.function.instruction.cxt"
+            },
+            "3": {
+              "name": "comment.fncode.cxt"
+            }
+          }
+        },
+        {
+          "include": "#operand"
+        }
+      ]
+    },
+    "operand": {
+      "patterns": [
+        {
+          "match": "(?<=\\s)(TR\\d+)(?=\\s|$)",
+          "name": "variable.language.tr.cxt"
+        },
+        {
+          "match": "(?<=\\s)([@*]?)(W\\d+(?:\\.\\d+)?)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.indirect.cxt"
+            },
+            "2": {
+              "name": "variable.other.work.cxt"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\s)([@*]?)(H\\d+(?:\\.\\d+)?)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.indirect.cxt"
+            },
+            "2": {
+              "name": "variable.other.constant.holding.cxt"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\s)([@*]?)(D\\d+|E\\d*_\\d+)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.indirect.cxt"
+            },
+            "2": {
+              "name": "entity.name.type.dm.cxt"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\s)([@*]?)(A\\d+(?:\\.\\d+)?)(?=\\s|$)",
+          "captures": {
+            "1": {
+              "name": "keyword.operator.indirect.cxt"
+            },
+            "2": {
+              "name": "variable.other.aux.cxt"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\s)([TC]\\d+)(?=\\s|$)",
+          "name": "entity.name.tag.timer.cxt"
+        },
+        {
+          "match": "(?<=\\s)(#[0-9A-Fa-f]+)(?=\\s|$)",
+          "name": "constant.numeric.hex.cxt"
+        },
+        {
+          "match": "(?<=\\s)([&+-]\\d+)(?=\\s|$)",
+          "name": "constant.numeric.decimal.cxt"
+        },
+        {
+          "match": "(?<=\\s)(\\d+(?:\\.\\d+)?)(?=\\s|$)",
+          "name": "string.other.io.cxt"
+        },
+        {
+          "match": "(?<=\\s)(P_\\w+)(?=\\s|$)",
+          "name": "variable.language.flag.cxt"
+        },
+        {
+          "match": "(?<=\\s)([A-Za-z_]\\S*)(?=\\s|$)",
+          "name": "variable.other.symbol.cxt"
+        }
+      ]
+    },
+    "value": {
+      "patterns": [
+        {
+          "match": "\"[^\"]*\"",
+          "name": "string.quoted.double.cxt"
+        },
+        {
+          "match": "\\b(true|false|TRUE|FALSE)\\b",
+          "name": "constant.language.boolean.cxt"
+        },
+        {
+          "match": "-?\\b\\d+\\b",
+          "name": "constant.numeric.cxt"
+        }
+      ]
+    }
+  }
+}

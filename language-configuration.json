@@ -1,0 +1,12 @@
+{
+  "wordPattern": "[@*]?(?:TR|[WHADTCE])?\\d+(?:\\.\\d+)?|[#&][0-9A-Fa-f]+|[A-Za-z_][A-Za-z0-9_]*",
+  "brackets": [
+    ["[", "]"],
+    ["(", ")"]
+  ],
+  "autoClosingPairs": [
+    { "open": "\"", "close": "\"", "notIn": ["string"] },
+    { "open": "(", "close": ")" },
+    { "open": "[", "close": "]" }
+  ]
+}

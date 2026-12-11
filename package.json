@@ -1,0 +1,176 @@
+{
+  "name": "omron-cxt",
+  "displayName": "Omron CX-Programmer Text (.cxt)",
+  "description": "Tô màu, outline section/rung, chú thích địa chỉ, tìm nơi ghi/đọc bit và xem ladder cho file .cxt của CX-Programmer (Omron CP2E).",
+  "version": "0.1.1",
+  "publisher": "enc-local",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization"
+  ],
+  "keywords": ["omron", "plc", "cx-programmer", "ladder", "cp2e", "cxt"],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:cxt"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "cxt",
+        "aliases": ["Omron CX-Programmer Text", "cxt"],
+        "extensions": [".cxt", ".CXT"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "cxt",
+        "scopeName": "source.cxt",
+        "path": "./syntaxes/cxt.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "cxt.openLadder",
+        "title": "Mở ladder bên cạnh",
+        "category": "CXT",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "cxt.check",
+        "title": "Kiểm tra cấu trúc file (cxt_tool check)",
+        "category": "CXT"
+      },
+      {
+        "command": "cxt.fixEol",
+        "title": "Khôi phục line ending gốc (cxt_tool fix-eol)",
+        "category": "CXT"
+      },
+      {
+        "command": "cxt.gotoLine",
+        "title": "Đi tới dòng",
+        "category": "CXT"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "cxt.openLadder",
+          "when": "editorLangId == cxt",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        { "command": "cxt.openLadder", "when": "editorLangId == cxt" },
+        { "command": "cxt.check", "when": "editorLangId == cxt" },
+        { "command": "cxt.fixEol", "when": "editorLangId == cxt" },
+        { "command": "cxt.gotoLine", "when": "false" }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "cxt.openLadder",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == cxt"
+      }
+    ],
+    "configuration": {
+      "title": "Omron CXT",
+      "properties": {
+        "cxt.inlayHints.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hiện chú thích symbol ở cuối mỗi dòng mnemonic (// ...)."
+        },
+        "cxt.inlayHints.maxLength": {
+          "type": "number",
+          "default": 70,
+          "description": "Số ký tự tối đa của chú thích cuối dòng."
+        },
+        "cxt.inlayHints.derived": {
+          "type": "boolean",
+          "default": true,
+          "description": "Khi địa chỉ không có chú thích symbol (bit W tự sinh), lấy chú thích của rung ghi địa chỉ đó (hiện dấu ↳, chữ nghiêng trong ladder)."
+        },
+        "cxt.codeLens.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hiện nút 'Ladder' và danh sách địa chỉ được ghi phía trên mỗi rung."
+        },
+        "cxt.decorations.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Kẻ vạch phân cách rung/section và làm mờ các dòng thủ tục (Flags, AtchCmts, BEGIN/END...)."
+        },
+        "cxt.decorations.dimOpacity": {
+          "type": "number",
+          "default": 0.45,
+          "minimum": 0.1,
+          "maximum": 1,
+          "description": "Độ đậm của dòng thủ tục bị làm mờ (1 = không làm mờ)."
+        },
+        "cxt.check.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Chạy .claude/tools/cxt_tool.py check khi mở/lưu file và hiện lỗi trong tab Problems."
+        },
+        "cxt.fixEolOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sau khi Lưu trong VS Code, chạy cxt_tool.py fix-eol để trả line ending về dạng gốc của CX-Programmer (LF trong SL, CRLF chỗ khác). VS Code luôn đổi cả file về một kiểu line ending khi lưu."
+        },
+        "cxt.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Lệnh Python dùng để chạy cxt_tool.py."
+        },
+        "cxt.toolPath": {
+          "type": "string",
+          "default": "",
+          "description": "Đường dẫn cxt_tool.py. Để trống thì tự tìm .claude/tools/cxt_tool.py từ thư mục file trở lên. Hỗ trợ ${workspaceFolder}."
+        },
+        "cxt.ladder.syncCursor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ladder tự cuộn tới rung đang đặt con trỏ trong editor."
+        },
+        "cxt.ladder.comments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mặc định hiện chú thích dưới tiếp điểm trong ladder."
+        },
+        "cxt.readonlyOriginals": {
+          "type": "boolean",
+          "default": true,
+          "description": "Mở file .cxt trong các thư mục bản gốc ở chế độ chỉ đọc (theo phiên)."
+        },
+        "cxt.originalFolders": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["00_original", "01_origin", "00Basic", "out_sourece"],
+          "description": "Tên thư mục chứa bản gốc chỉ để đọc."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[cxt]": {
+        "files.autoGuessEncoding": true,
+        "files.trimTrailingWhitespace": false,
+        "files.insertFinalNewline": false,
+        "files.trimFinalNewlines": false,
+        "editor.foldingImportsByDefault": true,
+        "editor.stickyScroll.enabled": true,
+        "editor.stickyScroll.defaultModel": "outlineModel",
+        "editor.wordWrap": "off",
+        "editor.renderWhitespace": "none",
+        "editor.guides.indentation": false
+      }
+    }
+  }
+}
